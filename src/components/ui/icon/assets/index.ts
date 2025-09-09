@@ -1,0 +1,9 @@
+export { default as AddFill } from "@/components/ui/icon/assets/files/add-fill.svg";
+export { default as ArrowDown } from "@/components/ui/icon/assets/files/arrow-down.svg";
+export { default as ArrowLeft } from "@/components/ui/icon/assets/files/arrow-left.svg";
+export { default as CheckFill } from "@/components/ui/icon/assets/files/check-fill.svg";
+export { default as CloseFill } from "@/components/ui/icon/assets/files/close-fill.svg";
+export { default as EyeLine } from "@/components/ui/icon/assets/files/eye-line.svg";
+export { default as EyeOffLine } from "@/components/ui/icon/assets/files/eye-off-line.svg";
+export { default as HomeLine } from "@/components/ui/icon/assets/files/home-line.svg";
+export { default as ToolsFill } from "@/components/ui/icon/assets/files/tools-fill.svg";
