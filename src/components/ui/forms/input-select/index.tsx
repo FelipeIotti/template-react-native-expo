@@ -53,7 +53,7 @@ export function InputSelect({
         gap: 4,
       }}
     >
-      <Text fontSize="sm" fontColor="secondary" fontWeight="heading">
+      <Text fontSize="sm" fontColor="secondary" fontWeight="headingLora">
         {label}
       </Text>
       <TouchableOpacity
@@ -80,7 +80,7 @@ export function InputSelect({
         }}
       >
         <Text
-          fontColor={field.value?.label ? "gray2" : "gray3"}
+          fontColor={field.value?.label ? "text" : "placeholder"}
           truncate
           style={{ maxWidth: "90%" }}
         >

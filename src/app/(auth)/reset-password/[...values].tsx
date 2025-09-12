@@ -1,22 +1,19 @@
+import { FormsWrapper } from "@/components/(auth)/forms-wrapper";
 import { NewPasswordForms } from "@/components/(auth)/new-password-forms";
 import { ScreenWrapper } from "@/components/screen-wrapper";
 import { Button } from "@/components/ui/button";
-import { KeyboardAvoidingView } from "@/components/ui/keyboard-avoiding-view";
-import { Text } from "@/components/ui/text";
-import { useAuth } from "@/hooks/use-auth";
+import { AuthenticateController } from "@/controllers/authenticate.controller";
 import {
   ResetMyPasswordFormsProps,
   resetMyPasswordSchema,
-} from "@/shared/schemas/auth/reset-my-password-schema";
+} from "@/shared/schemas/auth/reset-my-password.schema";
 import { sizes } from "@/shared/theme";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
-import { View } from "react-native";
 
 export default function Page() {
-  const { user, updateUser } = useAuth();
   const router = useRouter();
   const { values } = useLocalSearchParams();
   const reset_code = JSON.parse(values[0]);
@@ -37,11 +34,11 @@ export default function Page() {
       if (reset_code) {
         const body = {
           password: data.password,
-          password_confirmation: data.confirm_password,
-          reset_code: String(reset_code),
+          password_confirmation: data.password_confirmation,
+          token: String(reset_code),
         };
 
-        // await AuthenticateController.resetPassword(body);
+        await AuthenticateController.resetPassword(body);
         router.replace("/");
       }
 
@@ -52,35 +49,29 @@ export default function Page() {
   }
 
   return (
-    <ScreenWrapper>
-      <KeyboardAvoidingView behavior={"padding"}>
-        <View
-          style={{
-            height: "100%",
-            justifyContent: "center",
-            gap: sizes[8],
-          }}
-        >
-          <Text
-            fontColor="secondary"
-            fontSize="lg"
-            fontWeight="heading"
-            textCenter
-          >
-            register_new_password
-          </Text>
-
-          <FormProvider {...methods}>
-            <NewPasswordForms />
-          </FormProvider>
-
+    <ScreenWrapper
+      style={{
+        height: "100%",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: sizes[8],
+      }}
+    >
+      <FormsWrapper
+        icon="Key"
+        title="new_password"
+        description="register_new_password_description"
+      >
+        <FormProvider {...methods}>
+          <NewPasswordForms />
           <Button
-            text={"enter"}
+            icon="CheckFill"
+            text={"redefine_password"}
             onPress={handleSubmit(handleNewPassword)}
             isLoading={isLoading}
           />
-        </View>
-      </KeyboardAvoidingView>
+        </FormProvider>
+      </FormsWrapper>
     </ScreenWrapper>
   );
 }

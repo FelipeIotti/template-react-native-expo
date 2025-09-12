@@ -1,8 +1,8 @@
+import { FormsWrapper } from "@/components/(auth)/forms-wrapper";
 import { TimerTextButton } from "@/components/(auth)/timer-text-button";
 import { ScreenWrapper } from "@/components/screen-wrapper";
 import { Button } from "@/components/ui/button";
 import { InputPin } from "@/components/ui/forms/input-pin";
-import { KeyboardAvoidingView } from "@/components/ui/keyboard-avoiding-view";
 import { Text } from "@/components/ui/text";
 import { AuthenticateController } from "@/controllers/authenticate.controller";
 import { sizes } from "@/shared/theme";
@@ -14,58 +14,69 @@ export default function Page() {
   const router = useRouter();
   const { values } = useLocalSearchParams();
   const email = values[0];
+  const type = values[1];
 
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoadingSendEmail, setIsLoadingSendEmail] = useState(false);
+  const [isLoadingSendCode, setIsLoadingSendCode] = useState(false);
   const [code, setCode] = useState("");
 
   async function handleConfirmCode() {
-    router.replace(`/reset-password/${code}`);
+    setIsLoadingSendCode(true);
+    try {
+      if (type === "password") {
+        await AuthenticateController.verifyResetToken({ email, token: code });
+        router.replace(`/reset-password/${code}`);
+      } else {
+        await AuthenticateController.verifyEmailConfirmation({
+          token: code,
+        });
+        router.replace(`/`);
+      }
+    } finally {
+      setIsLoadingSendCode(false);
+    }
   }
 
   async function handleResendSendEmailRequest() {
-    setIsLoading(true);
+    setIsLoadingSendEmail(true);
     try {
-      await AuthenticateController.forgotPassword(email);
+      if (type === "password") {
+        await AuthenticateController.sendResetPassword({ email });
+      } else {
+        await AuthenticateController.resendEmailConfirmation({ email });
+      }
     } finally {
-      setIsLoading(false);
+      setIsLoadingSendEmail(false);
     }
   }
   return (
-    <ScreenWrapper>
-      <KeyboardAvoidingView>
-        <View
-          style={{
-            height: "100%",
-            width: "100%",
-            justifyContent: "center",
-            alignItems: "center",
-            gap: sizes[6],
-          }}
-        >
-          <Text
-            fontColor="secondary"
-            fontSize="lg"
-            fontWeight="heading"
-            textCenter
-          >
-            type_token
-          </Text>
-
-          <Text fontColor="gray1" textCenter>
-            type_token_description
-          </Text>
-
-          <InputPin onChange={(value) => setCode(value)} />
-          <Button
-            text="confirm"
-            onPress={async () => await handleConfirmCode()}
-            isLoading={isLoading}
-            isDisabled={code.length < 6}
-            style={{ width: "100%" }}
-          />
-          <TimerTextButton onPress={handleResendSendEmailRequest} />
+    <ScreenWrapper
+      style={{
+        height: "100%",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: sizes[8],
+      }}
+    >
+      <FormsWrapper
+        icon="Envelope"
+        title="forgot_your_password"
+        description="forgot_your_password_description"
+      >
+        <InputPin onChange={(value) => setCode(value)} />
+        <Button
+          text="verify_code"
+          onPress={async () => await handleConfirmCode()}
+          isLoading={isLoadingSendEmail}
+          isDisabled={code.length < 6 || isLoadingSendCode}
+          style={{ width: "100%" }}
+        />
+        <View style={{ alignItems: "center", gap: sizes[1] }}>
+          <Text>code_send_to</Text>
+          <Text fontColor="lotusGoldLight">{email}</Text>
         </View>
-      </KeyboardAvoidingView>
+        <TimerTextButton onPress={handleResendSendEmailRequest} />
+      </FormsWrapper>
     </ScreenWrapper>
   );
 }

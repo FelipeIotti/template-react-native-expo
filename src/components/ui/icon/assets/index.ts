@@ -3,7 +3,12 @@ export { default as ArrowDown } from "@/components/ui/icon/assets/files/arrow-do
 export { default as ArrowLeft } from "@/components/ui/icon/assets/files/arrow-left.svg";
 export { default as CheckFill } from "@/components/ui/icon/assets/files/check-fill.svg";
 export { default as CloseFill } from "@/components/ui/icon/assets/files/close-fill.svg";
+export { default as Envelope } from "@/components/ui/icon/assets/files/envelope.svg";
 export { default as EyeLine } from "@/components/ui/icon/assets/files/eye-line.svg";
 export { default as EyeOffLine } from "@/components/ui/icon/assets/files/eye-off-line.svg";
 export { default as HomeLine } from "@/components/ui/icon/assets/files/home-line.svg";
+export { default as Key } from "@/components/ui/icon/assets/files/key.svg";
+export { default as PersonPlus } from "@/components/ui/icon/assets/files/person-plus.svg";
+export { default as Send } from "@/components/ui/icon/assets/files/send.svg";
+export { default as Stars } from "@/components/ui/icon/assets/files/stars.svg";
 export { default as ToolsFill } from "@/components/ui/icon/assets/files/tools-fill.svg";

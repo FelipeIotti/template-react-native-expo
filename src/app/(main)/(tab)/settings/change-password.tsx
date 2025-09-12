@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import {
   ResetMyPasswordFormsProps,
   resetMyPasswordSchema,
-} from "@/shared/schemas/auth/reset-my-password-schema";
+} from "@/shared/schemas/auth/reset-my-password.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "expo-router";
 import { useState } from "react";

@@ -1,5 +1,6 @@
 import { useSettings } from "@/hooks/use-settings";
 import { sizes } from "@/shared/theme";
+import { useNavigation } from "expo-router";
 import {
   Keyboard,
   Platform,
@@ -28,19 +29,24 @@ export function ScreenWrapper({
   touchableWithoutFeedbackDisabled = false,
   ...rest
 }: ScreenWrapperProps) {
+  const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   const { colors } = useSettings();
 
+  const headerVisible =
+    //@ts-ignore
+    navigation.getParent()?.getCurrentOptions?.().headerShown ?? true;
+
   const paddingBottom =
     insets.bottom + (Platform.OS === "android" ? sizes[4] : 0);
-  const paddingLeft = sizes[4] + insets.left;
-  const paddingRight = sizes[4] + insets.right;
-  const paddingTop = insets.top;
+  const paddingLeft = sizes[6] + insets.left;
+  const paddingRight = sizes[6] + insets.right;
+  const paddingTop = headerVisible ? 0 : insets.top;
 
   const customStyle: ViewStyle = {
     flex: 1,
     flexDirection: "column",
-    backgroundColor: colors.white,
+    backgroundColor: colors.background,
     paddingTop,
     paddingLeft,
     paddingRight,
@@ -51,7 +57,7 @@ export function ScreenWrapper({
     <View
       style={{
         flex: 1,
-        backgroundColor: colors.white,
+        backgroundColor: colors.background,
       }}
     >
       <Loading size="large" />
@@ -64,8 +70,9 @@ export function ScreenWrapper({
     >
       {scrollView ? (
         <ScrollView
+          style={{ backgroundColor: colors.background }}
           showsVerticalScrollIndicator={false}
-          style={[style, customStyle]}
+          contentContainerStyle={[style, customStyle]}
           {...rest}
         >
           {children}

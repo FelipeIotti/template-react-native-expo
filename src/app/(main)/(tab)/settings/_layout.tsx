@@ -15,12 +15,12 @@ export default function Layout() {
         headerTitleAlign: "center",
         headerBackTitleVisible: false,
         headerTitleStyle: {
-          color: colors.gray2,
+          color: colors.text,
           fontSize: fontSizes.md,
-          fontFamily: fontFamilies.heading,
+          fontFamily: fontFamilies.headingCinzel,
         },
         headerStyle: {
-          backgroundColor: colors.white,
+          backgroundColor: colors.background,
           borderBottomWidth: 0,
           shadowOpacity: 0,
           elevation: 0,

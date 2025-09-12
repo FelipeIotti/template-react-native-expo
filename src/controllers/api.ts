@@ -10,10 +10,9 @@ api.interceptors.request.use(async (config) => {
     config.headers["Content-Type"] = "application/json";
   }
   config.headers.Accept = "application/json";
-
-  config.headers["Trust-Device"] = true;
-
+  config.headers["Language"] = "pt_BR";
   //console.log("config headers", config.headers);
+  console.log(`[BODY]: ` + JSON.stringify(config.data));
   console.log(
     `[${config.method?.toUpperCase()}]: ` + config.baseURL + config.url
   );

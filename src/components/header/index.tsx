@@ -6,13 +6,13 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { HeaderBackButton } from "./header-back-button";
 
 interface HeaderProps {
-  name?: string;
+  title?: string;
   hasBackButton?: boolean;
   canGoBack?: boolean;
 }
 
 export function Header({
-  name,
+  title,
   hasBackButton = true,
   canGoBack = true,
 }: HeaderProps) {
@@ -22,19 +22,22 @@ export function Header({
   return (
     <View
       style={{
-        flexDirection: "column",
-        backgroundColor: colors.white,
+        flexDirection: "row",
+        alignItems: "center",
+        backgroundColor: colors.sacredDarkLight,
         paddingTop: insets.top,
         paddingHorizontal: sizes[6],
-        paddingBottom: sizes[2],
-        gap: sizes[4],
+        gap: sizes[1],
+        borderBottomColor: colors.border,
+        borderBottomWidth: 1,
+        borderStyle: "solid",
       }}
     >
       <HeaderBackButton hasBackButton={hasBackButton} canGoBack={canGoBack} />
 
-      {name && (
-        <Text fontSize="lg" fontWeight="heading">
-          {name}
+      {title && (
+        <Text fontSize="lg" fontWeight="headingCinzel" fontColor="foreground">
+          {title}
         </Text>
       )}
     </View>

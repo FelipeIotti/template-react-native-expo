@@ -1,4 +1,5 @@
 import { api } from "@/controllers/api";
+import { AuthenticateController } from "@/controllers/authenticate.controller";
 import { UserDTO } from "@/dtos/user/user-DTO";
 import {
   storageUserGet,
@@ -54,12 +55,12 @@ export function AuthContextProvider({ children }: AuthContextProviderProps) {
   }
 
   async function signOut(status?: number) {
-    if (!user.id) return;
+    if (!user.user_id) return;
     setIsLoading(true);
 
     try {
-      if (user.id && status !== 401) {
-        //await AuthenticateController.logout();
+      if (user.user_id && status !== 401) {
+        await AuthenticateController.logout();
       }
 
       await AsyncStorage.clear();

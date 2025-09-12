@@ -33,11 +33,7 @@ export function TimerTextButton({ onPress }: TextButtonProps) {
       }}
       disabled={timerActive}
     >
-      <Text
-        fontColor="primary"
-        style={{ opacity: timerActive ? 0.6 : 1 }}
-        textCenter
-      >
+      <Text style={{ opacity: timerActive ? 0.6 : 1 }} textCenter>
         {timerActive
           ? t("resend_code") + " " + `( ${timeLeft}s )`
           : t("resend_code")}

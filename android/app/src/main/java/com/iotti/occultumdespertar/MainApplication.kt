@@ -1,4 +1,4 @@
-package com.iotti.templatereactnativeexpo
+package com.iotti.occultumdespertar
 
 import android.app.Application
 import android.content.res.Configuration

@@ -22,7 +22,10 @@ export function FooterProfile() {
         onPress={() => setShowModal(true)}
       />
 
-      <Text fontWeight="heading" translationParams={{ value: appVersion ?? 0 }}>
+      <Text
+        fontWeight="headingLora"
+        translationParams={{ value: appVersion ?? 0 }}
+      >
         version
       </Text>
 

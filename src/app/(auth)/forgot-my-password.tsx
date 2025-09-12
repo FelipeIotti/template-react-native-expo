@@ -1,18 +1,17 @@
+import { FormsWrapper } from "@/components/(auth)/forms-wrapper";
 import { ScreenWrapper } from "@/components/screen-wrapper";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/forms/input";
-import { KeyboardAvoidingView } from "@/components/ui/keyboard-avoiding-view";
-import { Text } from "@/components/ui/text";
+import { AuthenticateController } from "@/controllers/authenticate.controller";
 import {
   ForgotMyPasswordFormsProps,
   forgotMyPasswordSchema,
-} from "@/shared/schemas/auth/forgot-my-password-schema";
+} from "@/shared/schemas/auth/forgot-my-password.schema";
 import { sizes } from "@/shared/theme";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
-import { View } from "react-native";
 
 export default function Page() {
   const router = useRouter();
@@ -25,12 +24,12 @@ export default function Page() {
 
   const [isLoading, setIsLoading] = useState(false);
 
-  async function handleForgotPassword(data: ForgotMyPasswordFormsProps) {
+  async function handleForgotPassword(dataForms: ForgotMyPasswordFormsProps) {
     setIsLoading(true);
     try {
-      //await AuthenticateController.forgotPassword(data.email);
+      await AuthenticateController.sendResetPassword(dataForms);
 
-      router.navigate(`/token-confirmation/${data.email}`);
+      router.navigate(`/token-confirmation/${dataForms.email}/password`);
 
       reset();
     } finally {
@@ -39,40 +38,36 @@ export default function Page() {
   }
 
   return (
-    <ScreenWrapper>
-      <KeyboardAvoidingView>
-        <View
-          style={{ height: "100%", justifyContent: "center", gap: sizes[6] }}
-        >
-          <Text
-            fontColor="secondary"
-            fontSize="lg"
-            fontWeight="heading"
-            textCenter
-          >
-            forgot_your_password
-          </Text>
-
-          <Text fontColor="gray1" textCenter>
-            forgot_your_password_description
-          </Text>
-
-          <FormProvider {...methods}>
-            <Input
-              label="email"
-              placeholder="type_email_recover"
-              name="email"
-              keyboardType="email-address"
-            />
-            <Button
-              text="send_token"
-              onPress={handleSubmit(handleForgotPassword)}
-              isLoading={isLoading}
-              style={{ width: "100%" }}
-            />
-          </FormProvider>
-        </View>
-      </KeyboardAvoidingView>
+    <ScreenWrapper
+      style={{
+        height: "100%",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: sizes[8],
+      }}
+    >
+      <FormsWrapper
+        icon="Envelope"
+        title="forgot_your_password"
+        description="forgot_your_password_description"
+        keyboardVerticalOffset={250}
+      >
+        <FormProvider {...methods}>
+          <Input
+            label="email"
+            placeholder="type_email_recover"
+            name="email"
+            keyboardType="email-address"
+          />
+          <Button
+            text="send_token"
+            icon="Send"
+            onPress={handleSubmit(handleForgotPassword)}
+            isLoading={isLoading}
+            style={{ width: "100%" }}
+          />
+        </FormProvider>
+      </FormsWrapper>
     </ScreenWrapper>
   );
 }

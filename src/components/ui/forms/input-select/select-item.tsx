@@ -40,7 +40,9 @@ export function SelectItem({ selected, item, onSelect }: SelectItemProps) {
           maxWidth: "90%",
         }}
       >
-        <Text fontWeight={selected ? "heading" : "body"}>{item.label}</Text>
+        <Text fontWeight={selected ? "headingLora" : "bodyLora"}>
+          {item.label}
+        </Text>
       </View>
       {selected && <Icon name="CheckFill" color="secondary" size={sizes[4]} />}
     </TouchableOpacity>

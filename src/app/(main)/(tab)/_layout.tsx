@@ -8,7 +8,7 @@ export default function MainLayout() {
   const { user } = useAuth();
   const { colors } = useSettings();
 
-  if (!user.id) return <Redirect href="/" />;
+  if (!user.user_id) return <Redirect href="/" />;
 
   return (
     <Tabs
@@ -26,9 +26,9 @@ export default function MainLayout() {
         },
         headerTitleAlign: "center",
         headerTitleStyle: {
-          color: colors.gray2,
+          color: colors.text,
           fontSize: fontSizes.md,
-          fontFamily: fontFamilies.heading,
+          fontFamily: fontFamilies.headingCinzel,
         },
         headerStyle: {
           backgroundColor: colors.white,

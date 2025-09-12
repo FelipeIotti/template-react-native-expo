@@ -66,7 +66,7 @@ export function InputTextArea({
         <TextInput
           style={{
             flex: 1,
-            fontFamily: fontFamilies.body,
+            fontFamily: fontFamilies.bodyLora,
             fontSize: fontSizes.md,
             color: colors.text,
             height: 140,

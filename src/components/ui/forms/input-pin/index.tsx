@@ -105,7 +105,7 @@ export function InputPin({ size = 6, onChange }: InputPinProps) {
             textAlign: "center",
             borderColor:
               focusedIndex === index ? colors.secondary : colors.border,
-            fontFamily: fontFamilies.body,
+            fontFamily: fontFamilies.bodyLora,
             fontSize: fontSizes.lg,
             color: colors.text,
           }}

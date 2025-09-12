@@ -1,13 +1,12 @@
-import { ErrorComponent } from "@/components/error-component";
 import { Providers } from "@/providers";
 import * as Linking from "expo-linking";
 import * as Notifications from "expo-notifications";
-import { ErrorBoundaryProps, SplashScreen, useRouter } from "expo-router";
+import { SplashScreen, useRouter } from "expo-router";
 import { useEffect } from "react";
 import "react-native-gesture-handler";
 import "react-native-reanimated";
 import "../../i18n.config";
-import { App } from "../components/(main)/app";
+import { App } from "../components/app";
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -17,10 +16,6 @@ Notifications.setNotificationHandler({
     shouldShowList: true,
   }),
 });
-
-export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
-  return <ErrorComponent error={error} retry={retry} />;
-}
 
 SplashScreen.preventAutoHideAsync();
 
@@ -46,7 +41,7 @@ export default function RootLayout() {
       router.push("/")
     );
     return () => subscription.remove();
-  }, []);
+  });
 
   return (
     <Providers>

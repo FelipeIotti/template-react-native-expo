@@ -5,7 +5,7 @@ import { Redirect, Stack } from "expo-router";
 export default function Layout() {
   const { user } = useAuth();
 
-  if (user.id) {
+  if (user.user_id) {
     return <Redirect href="/home" />;
   }
 
@@ -14,15 +14,27 @@ export default function Layout() {
       <Stack.Screen name="index" options={{ headerShown: false }} />
       <Stack.Screen
         name="forgot-my-password"
-        options={{ header: () => <Header /> }}
+        options={{
+          header: () => <Header title="recover_password" canGoBack />,
+        }}
       />
       <Stack.Screen
         name="token-confirmation/[...values]"
-        options={{ header: () => <Header /> }}
+        options={{
+          header: () => <Header title="recover_password" canGoBack />,
+        }}
       />
       <Stack.Screen
         name="reset-password/[...values]"
-        options={{ headerShown: false }}
+        options={{
+          header: () => <Header title="redefine_password" canGoBack />,
+        }}
+      />
+      <Stack.Screen
+        name="register-account"
+        options={{
+          header: () => <Header title="create_new_account" canGoBack />,
+        }}
       />
     </Stack>
   );

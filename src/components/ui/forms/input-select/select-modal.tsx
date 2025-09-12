@@ -54,7 +54,7 @@ export function SelectModal({ show, setShow, children }: SelectModalProps) {
             >
               <Divider
                 width="4"
-                color="gray4"
+                color="border"
                 style={{ borderRadius: sizes[8] }}
               />
             </View>

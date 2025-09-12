@@ -4,7 +4,7 @@ import { Redirect, Stack } from "expo-router";
 export default function Layout() {
   const { user } = useAuth();
 
-  if (!user.id) return <Redirect href="/" />;
+  if (!user.user_id) return <Redirect href="/" />;
 
   return (
     <Stack

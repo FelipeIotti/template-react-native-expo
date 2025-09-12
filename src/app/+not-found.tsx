@@ -27,10 +27,11 @@ export default function Page() {
         gap: sizes[8],
         alignItems: "center",
         justifyContent: "center",
-        backgroundColor: colors.white,
+        backgroundColor: colors.background,
+        paddingInline: sizes[8],
       }}
     >
-      <Text fontSize="lg" fontWeight="heading" fontColor="secondary">
+      <Text fontSize="lg" fontWeight="headingCinzel" fontColor="secondary">
         not_found_title
       </Text>
       <Text style={{ textAlign: "center" }}>not_found_description</Text>

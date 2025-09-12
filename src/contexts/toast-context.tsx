@@ -80,7 +80,7 @@ export function ToastProvider({ children }: ToastContextProviderProps) {
               paddingVertical: 8,
               paddingHorizontal: 16,
               borderRadius: 8,
-              shadowColor: "#000",
+              shadowColor: themeColors.light.white,
               shadowOpacity: 0.3,
               shadowOffset: { width: 0, height: 2 },
               elevation: 5,
@@ -95,11 +95,11 @@ export function ToastProvider({ children }: ToastContextProviderProps) {
             { opacity },
           ]}
         >
-          <Text fontWeight="heading" fontColor="white" textCenter>
+          <Text fontWeight="headingLora" fontColor="white" textCenter>
             {toast.title}
           </Text>
           {toast?.description && (
-            <Text fontWeight="heading" fontColor="white" textCenter>
+            <Text fontWeight="headingLora" fontColor="white" textCenter>
               {toast.description}
             </Text>
           )}

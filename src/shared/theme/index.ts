@@ -42,6 +42,9 @@ export const shadow = {
 };
 
 export const buttonSizes = {
-  sm: 10,
-  md: 12,
+  xs: 10,
+  sm: 12,
+  md: 16,
+  lg: 26,
+  xl: 42,
 };

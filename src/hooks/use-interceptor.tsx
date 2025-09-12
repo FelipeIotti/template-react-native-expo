@@ -57,5 +57,5 @@ export function useApiInterceptor() {
     return () => {
       api.interceptors.response.eject(interceptor);
     };
-  }, [toast, user.id]);
+  }, [toast, user.user_id]);
 }

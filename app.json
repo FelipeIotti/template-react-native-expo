@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "Template react-native expo",
-    "slug": "template-react-native-expo",
+    "name": "Occultum despertar",
+    "slug": "occultum-despertar",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "templatereactnativeexpo",
+    "scheme": "occultumdespertar",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
@@ -18,7 +18,7 @@
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "package": "com.iotti.templatereactnativeexpo"
+      "package": "com.iotti.occultumdespertar"
     },
     "web": {
       "bundler": "metro",

@@ -18,10 +18,10 @@ export function ErrorComponent({ error, retry }: ErrorBoundaryProps) {
         gap: sizes[8],
         alignItems: "center",
         justifyContent: "center",
-        backgroundColor: colors.white,
+        backgroundColor: colors.background,
       }}
     >
-      <Text fontSize="lg" fontWeight="heading" fontColor="secondary">
+      <Text fontSize="lg" fontWeight="headingLora" fontColor="secondary">
         error_title
       </Text>
       <Text style={{ textAlign: "center" }}>error_description</Text>
@@ -31,7 +31,7 @@ export function ErrorComponent({ error, retry }: ErrorBoundaryProps) {
           borderRadius={8}
           text="back_home"
           onPress={() => router.replace("/home")}
-          type="gray4"
+          type="secondary"
         />
         <Button borderRadius={8} text="try_again" onPress={retry} />
       </View>

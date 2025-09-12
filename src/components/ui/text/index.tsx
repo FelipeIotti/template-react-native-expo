@@ -1,6 +1,7 @@
 import { useSettings } from "@/hooks/use-settings";
 import { fontFamilies, fontSizes } from "@/shared/theme/font";
 import { Colors } from "@/shared/theme/types/colors-types";
+import { FontType } from "@/shared/theme/types/font-types";
 import { Sizes } from "@/shared/theme/types/sizes-types";
 import { Trans, useTranslation } from "react-i18next";
 import {
@@ -11,7 +12,7 @@ import {
 
 interface TextProps extends TextReactProps {
   children?: string | number | null;
-  fontWeight?: "heading" | "body";
+  fontWeight?: FontType;
   fontSize?: Sizes;
   fontColor?: Colors;
   upperCase?: boolean;
@@ -23,9 +24,9 @@ interface TextProps extends TextReactProps {
 
 export function Text({
   children,
-  fontWeight = "body",
+  fontWeight = "bodyLora",
   fontSize = "md",
-  fontColor = "gray2",
+  fontColor = "text",
   upperCase = false,
   textCenter = false,
   translationParams = {},
@@ -62,7 +63,7 @@ export function Text({
                 style,
                 {
                   ...customStyle,
-                  fontFamily: fontFamilies.heading,
+                  fontFamily: fontFamilies.headingLora,
                 },
               ]}
             />

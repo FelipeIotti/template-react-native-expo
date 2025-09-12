@@ -9,7 +9,7 @@ interface DividerProps extends ViewProps {
   orientation?: "horizontal" | "vertical";
 }
 export function Divider({
-  color = "gray5",
+  color = "border",
   width = "2",
   orientation = "horizontal",
   style,

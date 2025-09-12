@@ -24,10 +24,10 @@ export function HeaderBackButton({
         }}
         style={{
           paddingBlock: sizes[4],
-          paddingRight: sizes[8],
+          paddingRight: sizes[6],
         }}
       >
-        <Icon name="ArrowLeft" color="gray3" size={16} />
+        <Icon name="ArrowLeft" color="foreground" size={16} />
       </TouchableOpacity>
     )
   );

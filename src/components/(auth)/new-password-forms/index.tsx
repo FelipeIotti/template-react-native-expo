@@ -1,4 +1,5 @@
 import { Input } from "@/components/ui/forms/input";
+import { PasswordStrength } from "@/components/ui/forms/password-strength";
 import { sizes } from "@/shared/theme";
 import { View } from "react-native";
 
@@ -11,10 +12,11 @@ export function NewPasswordForms() {
         name="password"
         type="password"
       />
+      <PasswordStrength />
       <Input
         label="confirm_new_password"
         placeholder="type_new_password_confirm"
-        name="confirm_password"
+        name="password_confirmation"
         type="password"
       />
     </View>

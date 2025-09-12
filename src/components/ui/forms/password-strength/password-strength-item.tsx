@@ -43,11 +43,12 @@ export function PasswordStrengthItem({
             width: sizes[4],
             borderWidth: 2,
             borderRadius: 999,
-            borderColor: colors.border,
+            borderColor: colors.sacredDark,
+            backgroundColor: colors.sacredDark,
           }}
         ></View>
       )}
-      <Text fontSize="sm" fontColor={colorState ? "green" : "red"}>
+      <Text fontSize="sm" fontColor={colorState ? "green" : "text"}>
         {text}
       </Text>
     </View>

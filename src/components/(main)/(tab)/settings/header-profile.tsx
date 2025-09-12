@@ -24,16 +24,16 @@ export function HeaderProfile() {
           overflow: "hidden",
         }}
       >
-        <Text fontSize={"xl"} fontColor="secondary" fontWeight="heading">
-          {getInitials(user.name)}
+        <Text fontSize={"xl"} fontColor="secondary" fontWeight="headingLora">
+          {getInitials(user.full_name)}
         </Text>
       </View>
       <View style={{ alignItems: "center", justifyContent: "center", gap: 24 }}>
         <View
           style={{ alignItems: "center", justifyContent: "center", gap: 4 }}
         >
-          <Text fontWeight="heading">{user.name}</Text>
-          <Text>{user.email}</Text>
+          <Text fontWeight="headingLora">{user.full_name}</Text>
+          <Text>{user.email_address}</Text>
         </View>
         <TouchableOpacity
           activeOpacity={0.6}

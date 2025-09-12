@@ -1,4 +1,4 @@
-package com.iotti.templatereactnativeexpo
+package com.iotti.occultumdespertar
 import expo.modules.splashscreen.SplashScreenManager
 
 import android.os.Build

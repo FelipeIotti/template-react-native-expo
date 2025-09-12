@@ -7,32 +7,43 @@ export const AuthenticateController = {
     password: string;
     expoToken?: string;
   }): Promise<LoginResponseDTO> => {
-    const { data } = await api.post(
-      `api/login`,
-      { email: body.email, password: body.password },
-      {
-        headers: {
-          "X-Expo-Token": body.expoToken,
-          "X-Device-Type": "mobile",
-        },
-      }
-    );
+    const { data } = await api.post(`api/v1/auth`, {
+      email: body.email,
+      password: body.password,
+    });
     return data;
   },
 
   resetPassword: async (body: {
-    reset_code: string;
+    token: string;
     password: string;
     password_confirmation: string;
   }): Promise<void> => {
-    await api.patch(`api/password/reset`, body);
+    await api.post(`api/v1/auth/reset-password`, body);
   },
 
-  forgotPassword: async (email: string): Promise<void> => {
-    await api.post(`api/password/forgot`, { email });
+  verifyResetToken: async (body: {
+    token: string;
+    email: string;
+  }): Promise<void> => {
+    await api.post(`api/v1/auth/verify-reset-token/${body.token}`, {
+      email: body.email,
+    });
+  },
+
+  verifyEmailConfirmation: async (body: { token: string }): Promise<void> => {
+    await api.post(`api/v1/auth/verify-mail-confirmation-token/${body.token}`);
+  },
+
+  resendEmailConfirmation: async (body: { email: string }): Promise<void> => {
+    await api.post(`api/v1/auth/resend-mail-confirmation`, body);
+  },
+
+  sendResetPassword: async (body: { email: string }): Promise<void> => {
+    await api.post(`api/v1/auth/send-reset-password`, body);
   },
 
   logout: async (): Promise<void> => {
-    await api.post(`api/logout`);
+    await api.post(`api/v1/auth/logout`);
   },
 };

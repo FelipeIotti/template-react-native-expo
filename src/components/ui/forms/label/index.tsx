@@ -6,7 +6,7 @@ interface LabelProps {
 export function Label({ label }: LabelProps) {
   return (
     label && (
-      <Text fontSize="sm" fontColor="secondary" fontWeight="heading">
+      <Text fontSize="sm" fontColor="secondary" fontWeight="headingLora">
         {label}
       </Text>
     )

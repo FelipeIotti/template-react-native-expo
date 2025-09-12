@@ -33,7 +33,7 @@ export function Modal({
   onConfirm,
   onCancel,
   buttonConfirmType = "secondary",
-  buttonCancelType = onConfirm ? "gray4" : "red",
+  buttonCancelType = onConfirm ? "secondary" : "red",
   textButtonConfirm = "confirm",
   textButtonCancel = onConfirm ? "cancel" : "close",
 }: ModalProps) {
@@ -90,7 +90,7 @@ export function Modal({
                   gap: sizes[2],
                 }}
               >
-                <Text fontWeight="heading" style={{ maxWidth: "85%" }}>
+                <Text fontWeight="headingLora" style={{ maxWidth: "85%" }}>
                   {title}
                 </Text>
 
@@ -119,7 +119,7 @@ export function Modal({
                   <Button
                     text={textButtonConfirm}
                     type={buttonConfirmType}
-                    textButtonColor="gray1"
+                    textButtonColor="text"
                     onPress={handleConfirm}
                     borderRadius={8}
                     isLoading={loading}
